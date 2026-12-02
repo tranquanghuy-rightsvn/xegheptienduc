@@ -104,6 +104,86 @@
      ads-tracking.js), ping đo lường chỉ bắn song song. */
   var lastBookCta = '';
 
+  /* ---------- 3a. Ghi nhớ lượt click quảng cáo (gclid) + gửi lead về CMS ----------
+     Khách vào từ Google Ads có ?gclid=... (auto-tagging) - iPhone đôi khi chỉ có gbraid/
+     wbraid. Lưu vào localStorage 90 ngày (đúng hạn Google Ads nhận conversion offline) vì
+     khách hay xem trang khác rồi mới bấm Gọi. Chỉ GHI ĐÈ khi URL có click id mới - vào lại
+     bằng link thường không xoá dấu vết quảng cáo cũ.
+     Mỗi lượt Gọi / Zalo / gửi form -> ghi 1 dòng vào sheet Leads của CMS (tab "Chuyển đổi
+     Ads"), admin xác minh khách thật rồi CMS xuất file cho Google Ads tự lấy về. */
+  var CLICK_KEY = 'td_ad_click';
+  var CLICK_TTL_MS = 90 * 24 * 3600 * 1000;
+
+  function readAdClick() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CLICK_KEY) || 'null');
+      if (c && c.ts && Date.now() - c.ts < CLICK_TTL_MS) return c;
+    } catch (err) { /* localStorage bị chặn (ẩn danh Safari cũ) - bỏ qua */ }
+    return null;
+  }
+
+  (function captureAdClick() {
+    var q = new URLSearchParams(location.search);
+    /* tdgc = bản sao gclid do Final URL suffix của Google Ads gắn thêm (tdgc={gclid}).
+       Safari (chống theo dõi) xoá tham số tên "gclid" nhưng không xoá tên lạ như tdgc -
+       nên khách iPhone vẫn giữ được click id. */
+    var gclid = q.get('gclid') || q.get('tdgc'), gbraid = q.get('gbraid'), wbraid = q.get('wbraid');
+    if (!gclid && !gbraid && !wbraid) return;
+    var c = {
+      gclid: gclid || '', gbraid: gbraid || '', wbraid: wbraid || '',
+      ts: Date.now(),
+      landing: location.pathname,
+      campaign: q.get('utm_campaign') || '',
+      term: q.get('utm_term') || '',
+      matchtype: q.get('matchtype') || ''
+    };
+    try { localStorage.setItem(CLICK_KEY, JSON.stringify(c)); } catch (err) {}
+  })();
+
+  function visitorId() {
+    try {
+      var v = localStorage.getItem('td_vid');
+      if (!v) {
+        v = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem('td_vid', v);
+      }
+      return v;
+    } catch (err) { return ''; }
+  }
+
+  /** Thông tin nguồn gắn kèm mọi lead (lượt bấm lẫn form). */
+  function adFields() {
+    var c = readAdClick() || {};
+    return {
+      gclid: c.gclid || '', gbraid: c.gbraid || '', wbraid: c.wbraid || '',
+      click_ts: c.ts ? new Date(c.ts).toISOString() : '',
+      landing: c.landing || '', utm_campaign: c.campaign || '', utm_term: c.term || '',
+      matchtype: c.matchtype || '',
+      vid: visitorId(),
+      page: location.pathname,
+      device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop'
+    };
+  }
+
+  /** Gửi lượt bấm Gọi/Zalo về CMS. keepalive: request vẫn đi tiếp dù trình duyệt rời trang
+     ngay sau đó (mở app gọi / Zalo). no-cors + text/plain: không preflight, không cần đọc
+     kết quả - mất 1 ping cũng không ảnh hưởng gì tới khách. */
+  function logLead(type, params) {
+    if (!GAS_EXEC_URL) return;
+    var body = adFields();
+    body.formType = 'lead_event';
+    body.type = type;
+    body.cta_id = params.cta_id;
+    body.cta_section = params.cta_section;
+    try {
+      fetch(GAS_EXEC_URL, {
+        method: 'POST', mode: 'no-cors', keepalive: true, credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      }).catch(function () {});
+    } catch (err) {}
+  }
+
   function ctaSection(el) {
     if (el.closest('.mobile-actionbar')) return 'mobile-bar';
     if (el.closest('.callnow')) return 'floating';
@@ -131,6 +211,7 @@
         cta_id: params.cta_id,
         cta_section: params.cta_section
       });
+      logLead(type, params);
     }
     return params;
   }
@@ -264,6 +345,12 @@
            - server cũng tự chuẩn hoá lại lần nữa, đây chỉ là cho gọn. */
         payload[f.name] = f.type === 'tel' ? normalizePhoneVn(f.value) : f.value.trim();
       });
+      /* Nguồn quảng cáo (gclid...) đi kèm đơn - server ghi thêm 1 dòng vào sheet Leads để
+         admin xác minh khách thật và gửi lại cho Google Ads. Prefix "ad_" để không đụng tên
+         ô form. */
+      var src = adFields();
+      Object.keys(src).forEach(function (k) { payload['ad_' + k] = src[k]; });
+      payload.ad_cta_id = lastBookCta || 'direct';
 
       withLoading(submitBtn, function () {
         return fetch(GAS_EXEC_URL, {
