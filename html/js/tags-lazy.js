@@ -1,6 +1,6 @@
 /* Nạp mã đo lường Google sau khi trang đã hiện xong (hoặc ngay khi khách chạm/cuộn/gõ).
    Sự kiện phát sinh trước đó nằm chờ trong dataLayer, không mất.
-   Trang chủ KHÔNG dời gtag.js (GA4): Search Console xác minh chủ sở hữu bằng đoạn mã đó. */
+   Search Console xác minh chủ sở hữu bằng thẻ meta google-site-verification ở trang chủ: không xóa thẻ đó. */
 (function () {
   'use strict';
   var list = window.TD_LAZY_TAGS || [];
