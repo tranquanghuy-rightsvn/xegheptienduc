@@ -33,3 +33,5 @@
 .article__body .tv-table th,.article__body .tv-table th:hover{background:var(--green-800);color:var(--gold-l);box-shadow:none}
 .article__body .tv-table tbody tr:nth-child(even){background:#f6efe1}
 .article__body .tv-table td:first-child{font-weight:700;color:var(--ink)}
+.article__body .tv-reason .tv-check{display:flex;align-items:center;gap:8px}
+.article__body .tv-reason .tv-check .ic{flex:none;margin:0;font-size:20px;color:#1e8f4e}
