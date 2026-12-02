@@ -114,7 +114,7 @@ def build_related_cards(all_posts, current_slug):
             </a>
             <div class="news-card__body">
               <span class="news-card__meta">{esc(p['category'])}</span>
-              <h2 class="news-card__title"><a href="{esc(p['slug'])}">{esc(p['title'])}</a></h2>
+              <h4 class="news-card__title"><a href="{esc(p['slug'])}">{esc(p['title'])}</a></h4>
               <a class="news-card__link" href="{esc(p['slug'])}">Đọc tiếp <svg class="ic"><use href="#i-arrow"/></svg></a>
             </div>
           </li>""")
@@ -193,7 +193,7 @@ def render_post_page(tpl, post, all_posts):
         "BREADCRUMB": esc(post["breadcrumb"]),
         "TITLE": esc(post["title"]),
         "CATEGORY": esc(post["category"]),
-        "DATE_DISPLAY": date_display(post["date"]),
+        "DATE_DISPLAY": date_display(post.get("updated_date", post["date"])),
         "COVER": esc(post["cover"]),
         "COVER_ALT": esc(post["cover_alt"]),
         "CONTENT_HTML": post["content_html"],  # đã là HTML thật, không escape

@@ -349,7 +349,7 @@
           <a class="brand" href="#top">
             <img
               class="brand__logo"
-              src="images/logo-256.webp"
+              src="images/logo-136.webp"
               alt="Logo Tiến Đức"
               width="256"
               height="256"
@@ -414,10 +414,11 @@
           <picture>
             <source
               media="(max-width: 700px)"
-              srcset="images/hero-banner-mobile.webp"
+              sizes="100vw"
+              srcset="images/hero-banner-m-480.webp 480w, images/hero-banner-m-750.webp 750w, images/hero-banner-mobile.webp 900w"
               type="image/webp"
             />
-            <source srcset="images/hero-banner.webp" type="image/webp" />
+            <source sizes="100vw" srcset="images/hero-banner-1280.webp 1280w, images/hero-banner-1600.webp 1600w, images/hero-banner.webp 2033w" type="image/webp" />
             <img
               class="hero__bg"
               src="images/hero-banner.jpg"
@@ -430,10 +431,11 @@
           <img
             class="hero__logo"
             src="images/logo-640.webp"
+            srcset="images/logo-300.webp 300w, images/logo-480.webp 480w, images/logo-640.webp 640w"
+            sizes="(max-width: 700px) 200px, 480px"
             alt="Logo Công ty TNHH Thương mại Dịch vụ Vận tải và Du lịch Tiến Đức"
             width="1281"
             height="1228"
-            fetchpriority="high"
           />
         </div>
 
@@ -982,7 +984,7 @@
           <div class="foot__brand-top">
             <img
               class="foot__logo"
-              src="images/logo-256.webp"
+              src="images/logo-136.webp"
               alt="Logo Tiến Đức"
               width="256"
               height="256"
