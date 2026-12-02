@@ -109,13 +109,13 @@ def build_related_cards(all_posts, current_slug):
     cards = []
     for p in others:
         cards.append(f"""          <li class="news-card">
-            <a href="{esc(p['slug'])}.html">
+            <a href="{esc(p['slug'])}">
               <img class="news-card__img" src="../images/{esc(p['cover'])}" alt="{esc(p['cover_alt'])}" width="800" height="450" loading="lazy">
             </a>
             <div class="news-card__body">
               <span class="news-card__meta">{esc(p['category'])}</span>
-              <h2 class="news-card__title"><a href="{esc(p['slug'])}.html">{esc(p['title'])}</a></h2>
-              <a class="news-card__link" href="{esc(p['slug'])}.html">Đọc tiếp <svg class="ic"><use href="#i-arrow"/></svg></a>
+              <h2 class="news-card__title"><a href="{esc(p['slug'])}">{esc(p['title'])}</a></h2>
+              <a class="news-card__link" href="{esc(p['slug'])}">Đọc tiếp <svg class="ic"><use href="#i-arrow"/></svg></a>
             </div>
           </li>""")
     return "\n".join(cards)
@@ -125,14 +125,14 @@ def build_post_cards(all_posts):
     cards = []
     for p in all_posts:
         cards.append(f"""      <li class="news-card">
-        <a href="{esc(p['slug'])}.html">
+        <a href="{esc(p['slug'])}">
           <img class="news-card__img" src="../images/{esc(p['cover'])}" alt="{esc(p['cover_alt'])}" width="800" height="450" loading="lazy">
         </a>
         <div class="news-card__body">
           <span class="news-card__meta">{esc(p['category'])} · {date_display(p['date'])}</span>
-          <h2 class="news-card__title"><a href="{esc(p['slug'])}.html">{esc(p['title'])}</a></h2>
+          <h2 class="news-card__title"><a href="{esc(p['slug'])}">{esc(p['title'])}</a></h2>
           <p class="news-card__desc">{esc(p['excerpt'])}</p>
-          <a class="news-card__link" href="{esc(p['slug'])}.html">Đọc tiếp <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="news-card__link" href="{esc(p['slug'])}">Đọc tiếp <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </li>""")
     return "\n\n".join(cards)
