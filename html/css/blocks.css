@@ -1,0 +1,35 @@
+/* Khối Smart content, nhà xe Tiến Đức */
+.article__body .tv-h2-info{display:flex;align-items:center;gap:10px}
+.tv-h2-info svg{flex:none;width:28px;height:28px;color:var(--green-700)}
+.article__body .tv-reasons{list-style:none;margin:20px 0;padding:0;display:grid;gap:14px}
+.article__body .tv-reason{margin:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,43,23,.06)}
+.article__body :is(.tv-callout,.tv-reason) p{margin:0}
+.article__body .tv-reason{display:block}
+.article__body .tv-reason{border-left:4px solid var(--green-700)}
+.article__body .tv-reason h3{margin:0 0 4px}
+.tv-callout{margin:20px 0;padding:18px;border-left:5px solid var(--gold);border-radius:14px;background:#fff6df}
+.tv-faq{display:grid;gap:10px;margin:20px 0}
+.tv-faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tv-faq-item summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+.tv-faq-item summary::-webkit-details-marker{display:none}
+.tv-faq-item summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--gold-d)}
+.tv-faq-item[open] summary::after{content:"–"}
+.article__body .tv-faq-item h3{margin:0}
+.tv-faq-q{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green-800);color:var(--gold-l);font-weight:700}
+.article__body .tv-faq-a p{margin:0;padding:0 16px 16px 58px}
+@media (max-width:640px){.tv-reasons{grid-template-columns:1fr !important}.article__body .tv-faq-a p{padding-left:16px}}
+.article__body .tv-reasons,.article__body .tv-prices{list-style:none;margin:20px 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:641px){.article__body .tv-reasons:has(>.tv-reason:nth-child(3):last-child){grid-template-columns:1fr}}
+.article__body .tv-price{display:block;margin:0;padding:16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px}
+.article__body .tv-price{position:relative}
+.tv-price-ico{position:absolute;top:16px;right:16px;height:34px;width:auto;color:var(--green-700)}
+.tv-price-ico .cut{stroke:var(--card);stroke-width:1.4;paint-order:stroke}
+.article__body .tv-price p{margin:0}
+.article__body .tv-price h3{margin:2px 0 6px}
+.article__body .tv-price .tv-price-need{font-size:14px;color:var(--muted)}
+.article__body .tv-price .tv-price-num{font-family:var(--ff-head);font-weight:800;font-size:18px;color:var(--green-700)}
+@media (max-width:640px){.article__body .tv-prices{grid-template-columns:1fr;gap:10px}.tv-price-ico{height:24px;top:14px;right:14px}}
+.article__body .tv-table{background:var(--card)}
+.article__body .tv-table th,.article__body .tv-table th:hover{background:var(--green-800);color:var(--gold-l);box-shadow:none}
+.article__body .tv-table tbody tr:nth-child(even){background:#f6efe1}
+.article__body .tv-table td:first-child{font-weight:700;color:var(--ink)}

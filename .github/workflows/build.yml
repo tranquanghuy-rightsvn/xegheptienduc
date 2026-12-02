@@ -12,6 +12,7 @@ on:
       # Lưu tab "Cài đặt quảng cáo" trong CMS chỉ sinh đúng 1 commit ghi thẳng file này -
       # tự nó đã là commit chốt, an toàn trigger trực tiếp.
       - "data/site-config.json"
+      - "content/**"
 
 permissions:
   contents: write

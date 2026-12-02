@@ -316,8 +316,31 @@ def clean_orphan_html(valid_slugs):
             print("  Đã xoá file mồ côi:", path)
 
 
+def load_smart():
+    """Bài Smart content: content/tin-tuc/<slug>.html (khối thông tin đầu file + thân HTML).
+    Không nằm trong data/posts.json nên CMS không sửa/xoá được; trùng slug thì Smart thắng."""
+    posts = []
+    folder = os.path.join(BASE, "content", "tin-tuc")
+    if not os.path.isdir(folder):
+        return posts
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".html"):
+            continue
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            m = re.match(r"<!-- smart-content\n(.*?)\n-->\n(.*)", f.read(), flags=re.S)
+        if not m:
+            raise ValueError(f"Thiếu khối smart-content: {name}")
+        post = dict(line.split(": ", 1) for line in m.group(1).split("\n"))
+        post["slug"] = post["id"] = name[:-5]
+        post["content_html"] = m.group(2).strip()
+        posts.append(post)
+    return posts
+
+
 def main():
+    smart = {p["slug"]: p for p in load_smart()}
     posts_index = load_json(os.path.join(DATA_DIR, "posts.json"))
+    posts_index = list(smart.values()) + [p for p in posts_index if p["slug"] not in smart]
     posts_index = sorted(posts_index, key=lambda r: r["date"], reverse=True)
 
     post_tpl = read_template("post.html")
@@ -329,8 +352,11 @@ def main():
     for p in posts_index:
         slug = p["slug"]
         valid_slugs.add(slug)
-        full = load_json(os.path.join(POSTS_DATA_DIR, slug + ".json"))
+        full = smart.get(slug) or load_json(os.path.join(POSTS_DATA_DIR, slug + ".json"))
         out_html = render_post_page(post_tpl, full, posts_index)
+        if slug in smart:
+            css = '<link rel="stylesheet" href="../css/style.css">'
+            out_html = out_html.replace(css, css + '\n<link rel="stylesheet" href="../css/blocks.css">', 1)
         out_path = os.path.join(NEWS_HTML_DIR, slug + ".html")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(out_html)
