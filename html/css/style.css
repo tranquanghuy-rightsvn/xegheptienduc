@@ -372,6 +372,7 @@ button,input{font:inherit;color:inherit}
 }
 .promo-hero--lp .promo-hero__title{font-size:clamp(28px,3.3vw,44px);line-height:1.15;margin-bottom:14px}
 .promo-hero--lp .promo-hero__route--break{display:block}
+.promo-hero__area{display:block;margin-top:4px;font-size:.72em;white-space:nowrap}
 .promo-hero__price{
   margin-bottom:16px;font-family:var(--ff-head);font-weight:700;font-size:19px;color:#fff;
   text-shadow:0 2px 8px rgba(0,0,0,.45);
