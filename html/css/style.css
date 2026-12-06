@@ -1197,8 +1197,5 @@ textarea.field__input{resize:vertical;min-height:78px;line-height:1.45;padding-t
 /* WhatsApp cho khách nước ngoài (trang /lp/ quảng cáo không có, không đổi) */
 .callnow--wa{bottom:148px;background:#25d366;color:#fff;animation:none}
 @media (max-width:700px){
-  .mobile-actionbar--wa .mobile-actionbar__item--phone{display:none}
-  .mobile-actionbar--wa .mobile-actionbar__item--wa{
-    margin:0 4px;background:#25d366;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);
-  }
+  .callnow--wa{display:flex;left:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:50px;height:50px}
 }
