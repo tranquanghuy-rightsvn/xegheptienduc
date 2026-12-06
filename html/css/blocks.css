@@ -75,3 +75,4 @@
   .tv-slider-btn--prev{left:8px}.tv-slider-btn--next{right:8px}
 }
 @media (prefers-reduced-motion:reduce){.article__body .tv-slide-media img,.tv-slide-body{transition:none}.article__body .tv-slider-track{scroll-behavior:auto}}
+.article__body .tv-prices>.tv-price:last-child:nth-child(odd){grid-column:1/-1}
