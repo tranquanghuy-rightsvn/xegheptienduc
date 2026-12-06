@@ -357,6 +357,8 @@ def main():
         if slug in smart:
             css = '<link rel="stylesheet" href="../css/style.css">'
             out_html = out_html.replace(css, css + '\n<link rel="stylesheet" href="../css/blocks.css">', 1)
+            if 'data-slider' in full.get("content_html", ""):
+                out_html = out_html.replace('</body>', '<script src="../js/slider.js" defer></script>\n</body>', 1)
         out_path = os.path.join(NEWS_HTML_DIR, slug + ".html")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(out_html)
