@@ -61,6 +61,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tienductransport.vn/tin-tuc/du-lich-hai-phong-tu-tuc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://tienductransport.vn/images/tin-tuc/du-lich-hai-phong-tu-tuc/cover.jpg</image:loc>
+      <image:title>Du Lịch Hải Phòng Tự Túc: Đi Đâu, Ăn Gì, Ở Đâu Cho Đáng Chuyến?</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tienductransport.vn/tin-tuc/hai-phong-di-ha-long-bao-nhieu-km</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
