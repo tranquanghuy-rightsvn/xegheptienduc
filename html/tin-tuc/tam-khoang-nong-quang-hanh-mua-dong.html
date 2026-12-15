@@ -222,13 +222,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .qhk .gauge .bar{display:block;padding:0;height:6px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}
 .qhk .gauge .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd2b5,var(--ember))}
 .qhk .gauge .w1{width:62%}.qhk .gauge .w2{width:84%}.qhk .gauge .w3{width:100%}
-/* Dải ảnh kéo ngang */
-.qhk .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px 0 6px;padding:0 0 10px;-webkit-overflow-scrolling:touch}
-.qhk .strip figure{flex:0 0 78%;margin:0;scroll-snap-align:start;position:relative}
-.qhk .strip figure.tall{flex-basis:38%}
-.qhk .strip img{display:block;width:100%;height:340px;object-fit:cover;border-radius:18px;border:0;box-shadow:none;margin:0}
-.qhk .strip figcaption{font-size:13px;color:var(--soft);margin-top:7px;line-height:1.5}
-.qhk .strip-hint{font-size:12.5px;color:var(--soft);margin:0 0 8px}
+/* Slider ảnh */
+.qhk .qsl{position:relative;margin:24px 0 10px;border-radius:22px;overflow:hidden;background:var(--tea)}
+.qhk .qsl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:0;padding:0}
+.qhk .qsl-track::-webkit-scrollbar{display:none}
+.qhk .qsl-slide{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;aspect-ratio:16/10}
+.qhk .qsl-slide img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none;margin:0}
+.qhk .qsl-slide.tall img{object-fit:contain;background:radial-gradient(circle at 50% 40%,#1d6f6b,var(--tea))}
+.qhk .qsl-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:46px 20px 40px;background:linear-gradient(transparent,rgba(6,30,29,.9));color:#fff;font-size:14px;line-height:1.5}
+.qhk .qsl-slide figcaption i{display:block;font-size:11.5px;color:#c4dcda;margin-top:3px}
+.qhk .qsl-btn{position:absolute;top:calc(50% - 40px);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--tea);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:0}
+.qhk .qsl-btn svg{width:20px;height:20px}
+.qhk .qsl-btn:hover{background:#fff;color:var(--ember)}
+.qhk .qsl-prev{left:14px}
+.qhk .qsl-next{right:14px}
+.qhk .qsl-bar{position:absolute;left:20px;right:20px;bottom:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.qhk .qsl-dots{display:flex;gap:7px;pointer-events:auto}
+.qhk .qsl-dots button{width:9px;height:9px;border-radius:9px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .25s,background .25s}
+.qhk .qsl-dots button[aria-current="true"]{width:26px;background:var(--ember)}
+.qhk .qsl-count{font:700 12.5px/1 var(--ff-head);color:#fff;letter-spacing:1px}
 /* Ảnh đơn bo góc lệch */
 .qhk .shot{margin:22px 0 10px}
 .qhk .shot img{display:block;width:100%;height:auto;max-height:470px;object-fit:cover;border-radius:28px 6px 28px 6px;border:0;box-shadow:none;margin:0}
@@ -287,9 +299,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 @media (max-width:720px){
 .qhk .gauge{grid-template-columns:1fr}
 .qhk .gauge>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.16)}
-.qhk .strip figure{flex-basis:88%}
-.qhk .strip figure.tall{flex-basis:62%}
-.qhk .strip img{height:260px}
+.qhk .qsl{border-radius:16px}
+.qhk .qsl-slide{aspect-ratio:4/5}
+.qhk .qsl-slide figcaption{font-size:13.5px;padding:40px 16px 38px}
+.qhk .qsl-btn{width:36px;height:36px;top:calc(50% - 36px)}
+.qhk .qsl-prev{left:10px}.qhk .qsl-next{right:10px}
 .qhk .steps{grid-template-columns:1fr}
 .qhk .plans{grid-template-columns:1fr}
 .qhk .fare{grid-template-columns:1fr 1fr}
@@ -311,11 +325,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>Nhiều người Hải Phòng vẫn quen gọi chỗ này là Yoko Onsen. Khu nghỉ do Sun Group xây và tự vận hành từ năm 2020, theo kiểu suối nước nóng của Nhật: nhà gỗ mái dốc, bể đá ngoài trời nép dưới chân núi, khách mặc áo choàng đi dép trong khuôn viên. Tháng 2/2026, Sun Group giao khu nghỉ cho tập đoàn khách sạn Hilton quản lý, và nơi này đổi tên thành Hilton Quang Hanh Onsen Resort. Sun Group vẫn là chủ sở hữu. Đây là khu nghỉ suối nước nóng đầu tiên của Hilton ở Đông Nam Á.</p>
 <p>Với người chỉ đi tắm trong ngày, thay đổi lớn nhất là tên gọi trên vé và trên bản đồ. Khu tắm công cộng (Public Onsen) vẫn là chỗ khách vãng lai mua vé vào, có vài chục bể lớn nhỏ chia thành khu nam, khu nữ và khu chung, có cả trong nhà lẫn ngoài trời, kèm phòng xông hơi. Khi gọi đặt vé hay tìm đường, cứ nói cả hai tên cho chắc, vì nhiều đại lý và biển chỉ đường vẫn dùng tên cũ.</p>
 
-<p class="strip-hint">Kéo ngang để xem thêm ảnh</p>
-<div class="strip">
-<figure class="tall"><img src="../images/tin-tuc/tam-khoang-nong-quang-hanh-mua-dong/duong-quang-hanh.webp" alt="Con đường ở Quang Hanh chạy dưới chân núi đá vôi, bên trái là dãy nhà mái dốc" width="540" height="960" loading="lazy"><figcaption>Đường vào khu Quang Hanh, núi đá vôi ngay sát lưng nhà. Ảnh: Gaulf, Wikimedia Commons, CC BY-SA 4.0</figcaption></figure>
-<figure><img src="../images/tin-tuc/tam-khoang-nong-quang-hanh-mua-dong/vinh-gan-quang-hanh.webp" alt="Mặt vịnh xanh lặng với các đảo đá vôi gần khu Quang Hanh" width="1200" height="900" loading="lazy"><figcaption>Mặt vịnh phía Quang Hanh, Cẩm Phả. Ảnh: Zack Knowles, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
-<figure><img src="../images/tin-tuc/tam-khoang-nong-quang-hanh-mua-dong/trung-tam-cam-pha.webp" alt="Ngã tư có cột đồng hồ ở trung tâm Cẩm Phả" width="1200" height="873" loading="lazy"><figcaption>Cột đồng hồ ở trung tâm Cẩm Phả, cách Quang Hanh một đoạn ngắn. Ảnh: Đức Anh, Wikimedia Commons, CC BY-SA 4.0</figcaption></figure>
+<div class="qsl" data-qsl role="region" aria-roledescription="slider" aria-label="Ảnh khu Quang Hanh và Cẩm Phả">
+<div class="qsl-track">
+<figure class="qsl-slide"><img src="../images/tin-tuc/tam-khoang-nong-quang-hanh-mua-dong/vinh-gan-quang-hanh.webp" alt="Mặt vịnh xanh lặng với các đảo đá vôi gần khu Quang Hanh" width="1200" height="900" loading="lazy"><figcaption>Mặt vịnh phía Quang Hanh, Cẩm Phả.<i>Ảnh: Zack Knowles, Wikimedia Commons, CC BY-SA 3.0</i></figcaption></figure>
+<figure class="qsl-slide tall"><img src="../images/tin-tuc/tam-khoang-nong-quang-hanh-mua-dong/duong-quang-hanh.webp" alt="Con đường ở Quang Hanh chạy dưới chân núi đá vôi, bên trái là dãy nhà mái dốc" width="540" height="960" loading="lazy"><figcaption>Đường vào khu Quang Hanh, núi đá vôi ngay sát lưng nhà.<i>Ảnh: Gaulf, Wikimedia Commons, CC BY-SA 4.0</i></figcaption></figure>
+<figure class="qsl-slide"><img src="../images/tin-tuc/tam-khoang-nong-quang-hanh-mua-dong/trung-tam-cam-pha.webp" alt="Ngã tư có cột đồng hồ ở trung tâm Cẩm Phả" width="1200" height="873" loading="lazy"><figcaption>Cột đồng hồ ở trung tâm Cẩm Phả, cách Quang Hanh một đoạn ngắn.<i>Ảnh: Đức Anh, Wikimedia Commons, CC BY-SA 4.0</i></figcaption></figure>
+</div>
+<button type="button" class="qsl-btn qsl-prev" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" class="qsl-btn qsl-next" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<div class="qsl-bar"><div class="qsl-dots"><button type="button" aria-label="Ảnh 1" aria-current="true"></button><button type="button" aria-label="Ảnh 2" aria-current="false"></button><button type="button" aria-label="Ảnh 3" aria-current="false"></button></div><span class="qsl-count">1 / 3</span></div>
 </div>
 
 <h2>Nước khoáng ở đây khác nước nóng ở nhà thế nào</h2>
@@ -420,6 +438,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <p class="src">Thông tin về việc Sun Group giao khu nghỉ cho Hilton theo thông cáo của Sun Group và Hilton đầu năm 2026; thông tin về nước khoáng theo giới thiệu của khu nghỉ trên trang Du lịch Việt Nam; giá vé tổng hợp từ các đại lý bán vé trong tháng 12/2026; lưu ý sức khỏe tham khảo bài viết của Bệnh viện Vinmec và Nhà thuốc Long Châu. Ảnh trong bài lấy từ Wikimedia Commons, tên tác giả và giấy phép ghi dưới từng ảnh.</p>
 </div>
+<script>
+document.querySelectorAll('[data-qsl]').forEach(function(s){
+var t=s.querySelector('.qsl-track'),n=t.children.length,d=s.querySelectorAll('.qsl-dots button'),c=s.querySelector('.qsl-count'),i=0,lock=0,tm;
+function show(){d.forEach(function(b,j){b.setAttribute('aria-current',i===j?'true':'false')});c.textContent=(i+1)+' / '+n}
+function go(k){i=(k+n)%n;lock=Date.now();t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});show()}
+s.querySelector('.qsl-prev').addEventListener('click',function(){go(i-1)});
+s.querySelector('.qsl-next').addEventListener('click',function(){go(i+1)});
+d.forEach(function(b,j){b.addEventListener('click',function(){go(j)})});
+t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){if(Date.now()-lock<700)return;i=Math.round(t.scrollLeft/t.clientWidth);show()},120)},{passive:true});
+window.addEventListener('resize',function(){t.scrollTo({left:i*t.clientWidth})});
+});
+</script>
       </div>
 
       <div class="article__cta">
