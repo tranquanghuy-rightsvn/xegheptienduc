@@ -1199,3 +1199,12 @@ textarea.field__input{resize:vertical;min-height:78px;line-height:1.45;padding-t
 @media (max-width:700px){
   .callnow--wa{display:flex;left:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:50px;height:50px}
 }
+
+/* Bài tin tức: chữ lớn hơn 2px so với .article__body (trang dịch vụ giữ nguyên) */
+.article__body--post{font-size:17px}
+.article__body--post h2{font-size:22px}
+.article__body--post h3{font-size:19px}
+.article__body--post table{font-size:16px}
+.article__body--post figcaption{font-size:15px}
+.article__body--post ul li .ic{font-size:17px}
+@media (max-width:700px){.article__body--post{font-size:16px}}

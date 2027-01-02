@@ -203,7 +203,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <article class="article">
       <img class="article__cover" src="../images/tin-tuc/di-kham-benh-vien-bai-chay-uong-bi-may-gio/cover.jpg" alt="Ngã tư trung tâm Cẩm Phả buổi sáng với tháp đồng hồ" width="1200" height="600">
 
-      <div class="article__body">
+      <div class="article__body article__body--post">
         <style>
 .kbv{--g:#0a4a26;--g2:#06381d;--sand:#fbf5e8;--mist:#f2f6ef;--gold:#d8a441;--goldd:#b57f22;--ink:#17281d;--soft:#4c5c51;--line:#e8dcc3;--ok:#1e8f4e;font-size:17px;font-family:var(--ff-body);color:var(--ink)}
 .kbv *{box-sizing:border-box}
@@ -238,8 +238,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .kbv .g2 p{margin:0 0 8px;font-size:17px;line-height:1.65}
 .kbv .g2 p:last-child{margin:0}
 .kbv .warn{background:#fff;border:2px solid var(--goldd);border-radius:10px;padding:14px 18px;font-size:17.5px;line-height:1.7;margin:18px 0}
-.kbv .qa h3{font-size:18.5px;line-height:1.45;margin:20px 0 4px}
-.kbv .qa p{margin:0;font-size:17.5px}
+.kbv .qa details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+.kbv .qa details[open]{border-color:var(--gold)}
+.kbv .qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px}
+.kbv .qa summary::-webkit-details-marker{display:none}
+.kbv .qa summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--mist);color:var(--g);font:700 22px/30px var(--ff-head);text-align:center}
+.kbv .qa details[open] summary::after{content:"–";background:var(--g);color:#fff}
+.kbv .qa summary h3{margin:0;font-size:18px;line-height:1.45}
+.kbv .qa details p{margin:0;padding:0 18px 16px;font-size:17px}
 @media (max-width:720px){.kbv{font-size:16px}.kbv table{font-size:16px}.kbv th,.kbv td{padding:10px 8px}.kbv .g2{grid-template-columns:1fr!important}}
 </style>
 <div class="kbv">
@@ -278,7 +284,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="warn"><b>Không dùng xe ghép khi cấp cứu.</b> Đau ngực, khó thở, méo miệng, yếu nửa người, chảy máu nhiều thì gọi 115 hoặc tới cơ sở y tế gần nhất. Người vừa mổ, đang sốt cao hoặc mắc bệnh dễ lây cũng nên đi xe riêng.</div>
 
 <h2>Câu hỏi thường gặp</h2>
-<div class="qa"><div><h3>Đi khám ngày nào đỡ đông?</h3><p>Sáng thứ Hai và ngày đi làm lại sau lễ thường đông nhất. Xếp được thì chọn giữa tuần, hoặc đặt lịch hẹn vào cuối buổi sáng.</p></div><div><h3>Từ Móng Cái có nên đi từ tối hôm trước không?</h3><p>Nên, nếu người khám lớn tuổi, phải nhịn ăn hoặc có lịch nội soi sớm. Ngủ lại gần viện một đêm đỡ mệt hơn dậy từ 4h sáng.</p></div><div><h3>Người nhà đi cùng có phải mua thêm vé ghép không?</h3><p>Có, mỗi người một chỗ. Đi từ hai người trở lên nên hỏi thêm giá bao xe để so.</p></div><div><h3>Xe có vào tận sảnh khám không?</h3><p>Thường xe trả ở cổng hoặc khu vực được phép dừng. Người khó đi lại nên báo trước để tài xế tìm chỗ dừng gần nhất.</p></div></div>
+<div class="qa"><details><summary><h3>Đi khám ngày nào đỡ đông?</h3></summary><p>Sáng thứ Hai và ngày đi làm lại sau lễ thường đông nhất. Xếp được thì chọn giữa tuần, hoặc đặt lịch hẹn vào cuối buổi sáng.</p></details><details><summary><h3>Từ Móng Cái có nên đi từ tối hôm trước không?</h3></summary><p>Nên, nếu người khám lớn tuổi, phải nhịn ăn hoặc có lịch nội soi sớm. Ngủ lại gần viện một đêm đỡ mệt hơn dậy từ 4h sáng.</p></details><details><summary><h3>Người nhà đi cùng có phải mua thêm vé ghép không?</h3></summary><p>Có, mỗi người một chỗ. Đi từ hai người trở lên nên hỏi thêm giá bao xe để so.</p></details><details><summary><h3>Xe có vào tận sảnh khám không?</h3></summary><p>Thường xe trả ở cổng hoặc khu vực được phép dừng. Người khó đi lại nên báo trước để tài xế tìm chỗ dừng gần nhất.</p></details></div>
 <p class="src">Nguồn: địa chỉ, lịch khám theo yêu cầu và kênh đặt lịch theo trang thông tin của Bệnh viện Bãi Cháy và Bệnh viện Việt Nam – Thụy Điển Uông Bí, xem ngày 2/1/2027. Giờ xuất phát do Tiến Đức tự tính. Bài viết không thay cho hướng dẫn của bác sĩ. Ảnh bìa: trung tâm Cẩm Phả, Đức Anh, Wikimedia Commons, CC BY-SA 4.0. Các ảnh đã cắt và thu nhỏ.</p>
 </div>
       </div>
