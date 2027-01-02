@@ -104,8 +104,13 @@ def render_placeholders(tpl, mapping):
     return pattern.sub(lambda m: mapping.get(m.group(1), m.group(0)), tpl)
 
 
-def build_related_cards(all_posts, current_slug):
-    others = [p for p in all_posts if p["slug"] != current_slug][:MAX_RELATED]
+def build_related_cards(all_posts, current_slug, picked=""):
+    # picked: dòng "related: slug-1, slug-2" (tuỳ chọn) trong bài Smart content; trống thì lấy bài mới nhất
+    by_slug = {p["slug"]: p for p in all_posts}
+    others = [by_slug[k.strip()] for k in picked.split(",") if k.strip()]
+    if not others:
+        others = [p for p in all_posts if p["slug"] != current_slug]
+    others = others[:MAX_RELATED]
     cards = []
     for p in others:
         cards.append(f"""          <li class="news-card">
@@ -197,7 +202,7 @@ def render_post_page(tpl, post, all_posts):
         "COVER": esc(post["cover"]),
         "COVER_ALT": esc(post["cover_alt"]),
         "CONTENT_HTML": post["content_html"],  # đã là HTML thật, không escape
-        "RELATED_CARDS": build_related_cards(all_posts, slug),
+        "RELATED_CARDS": build_related_cards(all_posts, slug, post.get("related", "")),
     }
     return render_placeholders(tpl, mapping)
 
